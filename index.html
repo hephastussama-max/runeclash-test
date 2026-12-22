@@ -1212,7 +1212,7 @@ function lobby(msg=''){
  const s=session(),sum=tabs[cfg.bank]+' · '+shortSets(cfg.sets[cfg.bank])+' · '+$('summary').textContent;
  if(!s){
   const webview=/FBAN|FBAV|FB_IAB|Instagram|Line\/|; wv\)/.test(navigator.userAgent);
-  dialog('Battle a friend',`<p>Sign in with your Google account to battle. Your email is only used to check the player list.</p>${webview?'<p class="note">Google blocks sign-in inside chat apps. Open this page in Chrome or Safari first.</p>':''}<div class="err" role="alert" id="error">${esc(msg)}</div>`,button('google','Sign in with Google'));
+  dialog('Battle a friend',`<p>Sign in with your Google account to battle. Your email is only used to check the player list. <a class="link" href="privacy.html">Privacy policy</a></p>${webview?'<p class="note">Google blocks sign-in inside chat apps. Open this page in Chrome or Safari first.</p>':''}<div class="err" role="alert" id="error">${esc(msg)}</div>`,button('google','Sign in with Google'));
   $('google').onclick=signIn;return
  }
  dialog('Battle a friend',`<div class="label">Start a new room</div><p class="note" style="margin:0 0 9px">${esc(sum)}</p>${button('create','Create room')}
